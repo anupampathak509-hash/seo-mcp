@@ -1,0 +1,24 @@
+{
+  "name": "seo-checkup",
+  "version": "1.0.0",
+  "description": "Checks a website for SEO problems in the right order and writes the fixes",
+  "author": {
+    "name": "Anupam Pathak"
+  },
+  "homepage": "https://clicktoolsuite.com/seo-mcp-server",
+  "repository": "https://github.com/anupampathak509-hash/seo-mcp",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "mcp",
+    "audit",
+    "schema",
+    "indexing"
+  ],
+  "mcpServers": {
+    "click-tool-suite": {
+      "type": "http",
+      "url": "https://clicktoolsuite.com/mcp"
+    }
+  }
+}
