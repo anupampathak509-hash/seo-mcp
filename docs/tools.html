@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO MCP Tool Reference: Inputs and Sample Results</title>
+<meta name="description" content="What each SEO tool in the MCP server takes and returns, with real sample output, and what the result does and does not prove.">
+<link rel="canonical" href="https://anupampathak509-hash.github.io/seo-mcp/tools.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SEO MCP Tool Reference: Inputs and Sample Results">
+<meta property="og:description" content="What each SEO tool in the MCP server takes and returns, with real sample output, and what the result does and does not prove.">
+<meta property="og:url" content="https://anupampathak509-hash.github.io/seo-mcp/tools.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="glyph">S</span> seo-mcp</a>
+    <nav class="navlinks">
+      <a href="./">Setup</a>
+      <a href="tools.html">Tool reference</a>
+      <a href="https://github.com/anupampathak509-hash/seo-mcp">GitHub</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+<div class="shell">
+<main id="main">
+  <h1>Tool reference</h1>
+  <p class="standfirst">What each tool takes, what comes back, and what the result does not prove.</p>
+
+  <p>Every tool is marked read-only. The sample results are real, taken from clicktoolsuite.com and shortened where you see three dots.</p>
+
+  <h2 id="audit_page"><code>audit_page</code></h2>
+  <p><strong>Takes:</strong> url, keyword (optional)</p>
+  <p>About 40 checks on one page. Problems come first with a fix, then what passed, then what could not be measured. Checks that could not run are left out of the score.</p>
+<pre><code>{
+ &quot;url&quot;: &quot;https://clicktoolsuite.com/blog&quot;,
+ &quot;score&quot;: 99,
+ &quot;scores&quot;: { &quot;technical&quot;: 100, &quot;onpage&quot;: 98, &quot;offpage&quot;: 100 },
+ &quot;problems&quot;: [
+  {
+   &quot;check&quot;: &quot;Structure AI answers can lift&quot;,
+   &quot;severity&quot;: &quot;could be better&quot;,
+   &quot;importance&quot;: 1,
+   &quot;found&quot;: &quot;0 questions with an answer, 0 lists or tables. llms.txt is published.&quot;,
+   &quot;fix&quot;: &quot;Turn the questions people ask into subheadings and answer each one in the first sentence below it.&quot;
+  }
+ ],
+ &quot;passed&quot;: [&quot;HTTPS and certificate&quot;, &quot;Noindex tag&quot;, &quot;Mobile viewport&quot;, ...]
+}</code></pre>
+
+  <h2 id="check_indexing"><code>check_indexing</code></h2>
+  <p><strong>Takes:</strong> site</p>
+  <p>Up to 25 pages from the sitemap, tested for noindex, robots.txt blocks, redirects, error codes and canonicals that name another page. It finds what would stop indexing. Only Search Console can say whether Google has indexed a page.</p>
+<pre><code>{
+ &quot;domain&quot;: &quot;clicktoolsuite.com&quot;,
+ &quot;sitemap&quot;: &quot;https://clicktoolsuite.com/sitemap.xml&quot;,
+ &quot;pagesInSitemap&quot;: 76,
+ &quot;pagesChecked&quot;: 25,
+ &quot;indexable&quot;: 25,
+ &quot;blocked&quot;: 0,
+ &quot;warnings&quot;: 0,
+ &quot;robotsTxtFound&quot;: true,
+ &quot;problems&quot;: []
+}</code></pre>
+
+  <h2 id="list_sitemap_pages"><code>list_sitemap_pages</code></h2>
+  <p><strong>Takes:</strong> site</p>
+  <p>Up to 200 addresses from the sitemap, including sitemap indexes.</p>
+
+  <h2 id="read_page"><code>read_page</code></h2>
+  <p><strong>Takes:</strong> url</p>
+  <p>Title, description, canonical, robots, headings, social tags, schema types, link and image counts, and the first 6,000 characters of text. Ask for this before any rewrite.</p>
+
+  <h2 id="find_broken_links"><code>find_broken_links</code></h2>
+  <p><strong>Takes:</strong> url</p>
+  <p>Links that are dead, and separately links that refused an automated check. The second group usually works in a browser, so do not delete those without looking.</p>
+
+  <h2 id="trace_redirects"><code>trace_redirects</code></h2>
+  <p><strong>Takes:</strong> url</p>
+  <p>Each hop with its status code and destination.</p>
+<pre><code>{
+ &quot;start&quot;: &quot;http://www.clicktoolsuite.com/&quot;,
+ &quot;final&quot;: &quot;https://clicktoolsuite.com/&quot;,
+ &quot;redirects&quot;: 2,
+ &quot;hops&quot;: [
+  { &quot;url&quot;: &quot;http://www.clicktoolsuite.com/&quot;, &quot;status&quot;: 301, &quot;location&quot;: &quot;https://www.clicktoolsuite.com/&quot; },
+  { &quot;url&quot;: &quot;https://www.clicktoolsuite.com/&quot;, &quot;status&quot;: 301, &quot;location&quot;: &quot;https://clicktoolsuite.com/&quot; },
+  { &quot;url&quot;: &quot;https://clicktoolsuite.com/&quot;, &quot;status&quot;: 200, &quot;location&quot;: null }
+ ]
+}</code></pre>
+
+  <h2 id="check_canonical_tags"><code>check_canonical_tags</code></h2>
+  <p><strong>Takes:</strong> url</p>
+  <p>The page in full, plus up to 20 others from the sitemap. Only problems are listed for the others.</p>
+
+  <h2 id="check_image_alt_text"><code>check_image_alt_text</code></h2>
+  <p><strong>Takes:</strong> url</p>
+  <p>Images with missing, weak or empty alt text. Empty is correct for decoration.</p>
+
+  <h2 id="find_internal_links"><code>find_internal_links</code></h2>
+  <p><strong>Takes:</strong> site</p>
+  <p>Sentences on one page that mention what another page is about without linking to it, and pages that nothing links to among those scanned.</p>
+<pre><code>{
+ &quot;fromUrl&quot;: &quot;https://clicktoolsuite.com/about&quot;,
+ &quot;toUrl&quot;: &quot;https://clicktoolsuite.com/site-audit&quot;,
+ &quot;anchor&quot;: &quot;site audit&quot;,
+ &quot;context&quot;: &quot;…the ones that fetch a URL you give them, like the site audit — read the page, return the result…&quot;
+}</code></pre>
+
+  <h2 id="research_keyword"><code>research_keyword</code></h2>
+  <p><strong>Takes:</strong> keyword, market (us, in, gb, ca, au)</p>
+  <p>Bing impressions for the last month, the direction, and related terms. Useful for comparing two phrases. Not a Google search volume.</p>
+<pre><code>{
+ &quot;source&quot;: &quot;Bing Webmaster Tools&quot;,
+ &quot;keyword&quot;: &quot;seo audit&quot;,
+ &quot;market&quot;: &quot;United States&quot;,
+ &quot;hasData&quot;: true,
+ &quot;monthlyExact&quot;: 35,
+ &quot;monthlyBroad&quot;: 37,
+ &quot;direction&quot;: &quot;flat&quot;,
+ &quot;changePercent&quot;: -8
+}</code></pre>
+
+  <h2 id="build_schema"><code>build_schema</code></h2>
+  <p><strong>Takes:</strong> url, type (optional)</p>
+  <p>JSON-LD filled only with facts found on the page, and a list of what is missing. It tells you how sure it is about the type, so check that when confidence is low.</p>
+
+  <h2 id="build_llms_txt"><code>build_llms_txt</code></h2>
+  <p><strong>Takes:</strong> site</p>
+  <p>An llms.txt file grouped by section.</p>
+
+  <h2 id="test_page_speed"><code>test_page_speed</code></h2>
+  <p><strong>Takes:</strong> url, device (optional)</p>
+  <p>Google PageSpeed Insights: score, Core Web Vitals from real visitors when Google has enough of them, and the largest savings. Takes 10 to 30 seconds.</p>
+
+  <h2>The seo_checkup prompt</h2>
+  <p>Apps that show MCP prompts list one called <code>seo_checkup</code>. Give it a site address and it runs the tools in order: indexing, homepage, two or three key pages, links, then anything the results point to.</p>
+
+</main>
+<aside>
+  <div class="aside-block">
+    <h4>Server address</h4>
+    <p><code>https://clicktoolsuite.com/mcp</code></p>
+  </div>
+  <div class="aside-block">
+    <h4>More</h4>
+    <ul>
+      <li><a href="https://clicktoolsuite.com/seo-mcp-server">Server home page</a></li>
+      <li><a href="https://anupampathak509-hash.github.io/mcp-servers.html">How remote MCP servers work</a></li>
+      <li><a href="https://github.com/anupampathak509-hash/seo-mcp/issues">Report a wrong result</a></li>
+    </ul>
+  </div>
+</aside>
+</div>
+</div>
+<footer>
+  <div class="wrap">
+    <div><p>Maintained by <a href="https://github.com/anupampathak509-hash">Anupam Pathak</a>. MIT licensed.</p></div>
+    <div><p>The server runs on <a href="https://clicktoolsuite.com/">Click Tool Suite</a>.</p></div>
+  </div>
+</footer>
+</body>
+</html>

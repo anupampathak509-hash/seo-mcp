@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO MCP Server: Setup for Claude and Claude Code</title>
+<meta name="description" content="Add 13 free SEO checks to Claude with one address. Setup steps, a first prompt to try, and what to do when a check fails.">
+<link rel="canonical" href="https://anupampathak509-hash.github.io/seo-mcp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SEO MCP Server: Setup for Claude and Claude Code">
+<meta property="og:description" content="Add 13 free SEO checks to Claude with one address. Setup steps, a first prompt to try, and what to do when a check fails.">
+<meta property="og:url" content="https://anupampathak509-hash.github.io/seo-mcp/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="glyph">S</span> seo-mcp</a>
+    <nav class="navlinks">
+      <a href="./">Setup</a>
+      <a href="tools.html">Tool reference</a>
+      <a href="https://github.com/anupampathak509-hash/seo-mcp">GitHub</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+<div class="shell">
+<main id="main">
+  <h1>SEO MCP server</h1>
+  <p class="standfirst">Connect Claude to 13 SEO checks and ask what is wrong with your site. It runs the checks and writes the fixes.</p>
+
+  <h2>Add it</h2>
+  <h3>Claude on web, desktop or mobile</h3>
+  <p>Open Plugins (Customize, then Connectors in some accounts), choose Add, then Add custom connector. Paste this address:</p>
+<pre><code>https://clicktoolsuite.com/mcp</code></pre>
+  <p>There is no key and no sign-in. The Free plan allows one custom connector. On Team and Enterprise, an owner usually adds it.</p>
+
+  <h3>Claude Code</h3>
+<pre><code>claude mcp add --transport http click-tool-suite https://clicktoolsuite.com/mcp</code></pre>
+  <p>Or install the plugin, which brings the server and a step-by-step SEO routine:</p>
+<pre><code>/plugin marketplace add anupampathak509-hash/seo-mcp
+/plugin install seo-checkup@click-tool-suite</code></pre>
+
+  <h2>First thing to ask</h2>
+<pre><code>Do an SEO checkup of https://yoursite.com.
+Start with pages Google cannot index, then audit my homepage.
+Give me one list in order of importance and write each fix in full.</code></pre>
+  <p>Order matters. A better title does nothing for a page with a noindex tag, so indexing comes first, then the pages that bring in customers, then the links between them.</p>
+
+  <h2>What happens to the fixes</h2>
+  <p>The server only reads public pages. In a normal chat, Claude writes the new title or schema and you paste it in. In Claude Code, with your site’s files open, Claude can make the edit after you approve it. Once the change is live, ask for the same check again: these tools see the public site, not your local files.</p>
+
+  <h2>If something does not work</h2>
+  <div class="tablewrap"><table>
+  <thead><tr><th>What you see</th><th>Why</th></tr></thead>
+  <tbody>
+  <tr><td>Claude answers without checking</td><td>The connector is off in this chat. Switch it on, or name Click Tool Suite in your message.</td></tr>
+  <tr><td>“Not reachable from here”</td><td>The address is private, local or behind a login.</td></tr>
+  <tr><td>A site that works for you fails here</td><td>Its firewall refuses automated visits. The server does not try to get around that.</td></tr>
+  <tr><td>A daily limit message</td><td>The server is free and shared. It resets within a day.</td></tr>
+  <tr><td>No keyword data</td><td>Bing has too few searches for that term. It does not mean nobody searches for it.</td></tr>
+  </tbody></table></div>
+
+</main>
+<aside>
+  <div class="aside-block">
+    <h4>Server address</h4>
+    <p><code>https://clicktoolsuite.com/mcp</code></p>
+  </div>
+  <div class="aside-block">
+    <h4>More</h4>
+    <ul>
+      <li><a href="https://clicktoolsuite.com/seo-mcp-server">Server home page</a></li>
+      <li><a href="https://anupampathak509-hash.github.io/mcp-servers.html">How remote MCP servers work</a></li>
+      <li><a href="https://github.com/anupampathak509-hash/seo-mcp/issues">Report a wrong result</a></li>
+    </ul>
+  </div>
+</aside>
+</div>
+</div>
+<footer>
+  <div class="wrap">
+    <div><p>Maintained by <a href="https://github.com/anupampathak509-hash">Anupam Pathak</a>. MIT licensed.</p></div>
+    <div><p>The server runs on <a href="https://clicktoolsuite.com/">Click Tool Suite</a>.</p></div>
+  </div>
+</footer>
+</body>
+</html>
