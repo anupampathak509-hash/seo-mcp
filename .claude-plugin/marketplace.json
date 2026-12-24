@@ -1,0 +1,12 @@
+{
+  "name": "click-tool-suite",
+  "description": "Free SEO checks for Claude, from clicktoolsuite.com",
+  "owner": { "name": "Anupam Pathak" },
+  "plugins": [
+    {
+      "name": "seo-checkup",
+      "source": "./plugins/seo-checkup",
+      "description": "Checks a website for SEO problems in the right order and writes the fixes"
+    }
+  ]
+}
